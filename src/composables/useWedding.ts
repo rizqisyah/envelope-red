@@ -487,6 +487,13 @@ export function useWedding() {
         y: typeof t?.y === 'number' ? t.y : (parseFloat(t?.y) || 50),
       }
     }),
+    heroFrameMode: computed<'include' | 'exclude'>(() => {
+      let ov = wedding.value?.theme_override
+      if (typeof ov === 'string') {
+        try { ov = JSON.parse(ov) } catch { ov = {} }
+      }
+      return ov?.hero_frame_mode === 'exclude' ? 'exclude' : 'include'
+    }),
     // "Zoom & Posisi Foto Mempelai (Dinamis)" in the admin. null = never set, so the
     // portrait keeps the design's own centre-top framing.
     brideTransform: computed(() => photoTransform(wedding.value?.theme_override, 'foto_wanita_transform')),

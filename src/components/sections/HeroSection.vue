@@ -8,7 +8,9 @@ import { BAND_HEIGHT, LAYERS } from '../../lib/bands/hero'
 import maskPlate from '../../assets/hero/parts/2896-929.webp'
 
 const { el, shown } = useReveal(0.15)
-const { isGroomFirst, parsedOverride, customHeroPhoto, fotoMempelaiTransform } = useWedding()
+const { isGroomFirst, parsedOverride, customHeroPhoto, fotoMempelaiTransform, heroFrameMode } = useWedding()
+
+const isExcludeFrame = computed(() => heroFrameMode.value === 'exclude')
 
 const skipLayers = computed(() => (customHeroPhoto.value ? ['2852:231'] : []))
 
@@ -22,6 +24,12 @@ const heroHeading = computed(() => {
 
 const photoStyle = computed(() => {
   const t = fotoMempelaiTransform.value
+  if (isExcludeFrame.value) {
+    return {
+      transformOrigin: '50% 50%',
+      transform: `translate(${t.x - 50}%, ${t.y - 50}%) scale(${t.scale})`,
+    }
+  }
   return {
     objectPosition: `${t.x}% ${t.y}%`,
     transformOrigin: `${t.x}% ${t.y}%`,
@@ -47,8 +55,8 @@ const maskStyle = computed(() => ({
     <div
       v-if="customHeroPhoto"
       class="hero__photo-wrapper"
-      :class="{ 'is-in': shown }"
-      :style="maskStyle"
+      :class="{ 'is-in': shown, 'hero__photo-wrapper--exclude': isExcludeFrame }"
+      :style="isExcludeFrame ? undefined : maskStyle"
     >
       <img
         class="hero__photo"
@@ -123,12 +131,24 @@ const maskStyle = computed(() => ({
   animation-delay: 440ms;
 }
 
+.hero__photo-wrapper--exclude {
+  left: 0;
+  top: calc(147 * var(--px));
+  width: calc(375 * var(--px));
+  height: calc(465 * var(--px));
+  overflow: visible;
+}
+
 .hero__photo {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease, object-position 0.3s ease;
+}
+
+.hero__photo-wrapper--exclude .hero__photo {
+  object-fit: contain;
 }
 
 @keyframes hero-photo-in {
