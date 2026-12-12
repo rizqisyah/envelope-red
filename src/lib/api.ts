@@ -21,12 +21,13 @@ export function resolveSlug(): string {
 
 /** A failed API call, with the HTTP status and the server's machine-readable `code`. */
 export class ApiError extends Error {
-  constructor(
-    message: string,
-    public readonly status: number,
-    public readonly code?: string,
-  ) {
+  readonly status: number
+  readonly code?: string
+
+  constructor(message: string, status: number, code?: string) {
     super(message)
+    this.status = status
+    this.code = code
   }
 }
 
