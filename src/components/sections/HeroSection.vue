@@ -37,14 +37,21 @@ const photoStyle = computed(() => {
   }
 })
 
-const maskStyle = computed(() => ({
-  WebkitMaskImage: `url('${maskPlate}')`,
-  maskImage: `url('${maskPlate}')`,
-  WebkitMaskSize: '100% 100%',
-  maskSize: '100% 100%',
-  WebkitMaskRepeat: 'no-repeat',
-  maskRepeat: 'no-repeat',
-}))
+const wrapperStyle = computed(() =>
+  isExcludeFrame.value
+    ? {
+        WebkitMaskImage: 'none',
+        maskImage: 'none',
+      }
+    : {
+        WebkitMaskImage: `url('${maskPlate}')`,
+        maskImage: `url('${maskPlate}')`,
+        WebkitMaskSize: '100% 100%',
+        maskSize: '100% 100%',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+      },
+)
 </script>
 
 <template>
@@ -56,7 +63,7 @@ const maskStyle = computed(() => ({
       v-if="customHeroPhoto"
       class="hero__photo-wrapper"
       :class="{ 'is-in': shown, 'hero__photo-wrapper--exclude': isExcludeFrame }"
-      :style="isExcludeFrame ? undefined : maskStyle"
+      :style="wrapperStyle"
     >
       <img
         class="hero__photo"
@@ -137,6 +144,8 @@ const maskStyle = computed(() => ({
   width: calc(375 * var(--px));
   height: calc(465 * var(--px));
   overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .hero__photo {

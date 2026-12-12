@@ -492,7 +492,8 @@ export function useWedding() {
       if (typeof ov === 'string') {
         try { ov = JSON.parse(ov) } catch { ov = {} }
       }
-      return ov?.hero_frame_mode === 'exclude' ? 'exclude' : 'include'
+      const mode = String(ov?.hero_frame_mode ?? wedding.value?.hero_frame_mode ?? '').toLowerCase().trim()
+      return mode === 'exclude' ? 'exclude' : 'include'
     }),
     // "Zoom & Posisi Foto Mempelai (Dinamis)" in the admin. null = never set, so the
     // portrait keeps the design's own centre-top framing.
