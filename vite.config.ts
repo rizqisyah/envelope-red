@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
    * backend. The target used to be localhost:3000 -- a backend that does not run on this
    * machine, so every request came back 502. Set VITE_API_PROXY_TARGET to override.
    */
-  const target = env.VITE_API_PROXY_TARGET || 'https://api.qinvi.id'
+  const target = env.VITE_API_PROXY_TARGET || 'https://apiv2.qinvi.id'
 
   return {
     plugins: [vue()],

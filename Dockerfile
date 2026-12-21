@@ -4,7 +4,7 @@ ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-ARG VITE_API_BASE_URL=https://api.qinvi.id/api
+ARG VITE_API_BASE_URL=https://apiv2.qinvi.id/api
 ARG VITE_DEFAULT_SLUG=tema-envelop-red
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 ENV VITE_DEFAULT_SLUG=$VITE_DEFAULT_SLUG

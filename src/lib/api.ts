@@ -50,7 +50,10 @@ async function request(path: string, options: RequestInit = {}): Promise<any> {
   }
 
   if (!res.ok || (payload && payload.success === false)) {
-    const message = (payload && payload.message) || `Request failed (${res.status})`
+    const detail = Array.isArray(payload?.errors) && payload.errors[0]?.message
+      ? `: ${payload.errors[0].field ? `${payload.errors[0].field} - ` : ''}${payload.errors[0].message}`
+      : ''
+    const message = `${(payload && payload.message) || `Request failed (${res.status})`}${detail}`
     throw new ApiError(message, res.status, payload?.code)
   }
 

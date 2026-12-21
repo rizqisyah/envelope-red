@@ -25,7 +25,7 @@ jobs:
       - name: Build Static Files
         run: npm run build
         env:
-          VITE_API_BASE_URL: https://api.qinvi.id/api
+          VITE_API_BASE_URL: https://apiv2.qinvi.id/api
           VITE_DEFAULT_SLUG: tema-envelop-red
 
       - name: Setup SSH Key
