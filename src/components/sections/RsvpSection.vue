@@ -117,7 +117,7 @@ async function send() {
       <select id="rsvp-going" v-model="attendance" class="rsvp__field rsvp__field--going" :class="{ 'is-half': attendance === 'hadir' }">
         <option value="" disabled>Pilih</option>
         <option value="hadir">Hadir</option>
-        <option value="tidak">Tidak hadir</option>
+        <option value="tidak_hadir">Tidak hadir</option>
       </select>
 
       <label v-if="attendance === 'hadir'" class="rsvp__label rsvp__label--count" for="rsvp-count">Tamu</label>
