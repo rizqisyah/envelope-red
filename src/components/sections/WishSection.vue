@@ -148,6 +148,7 @@ async function send() {
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 /*
@@ -157,6 +158,7 @@ async function send() {
 .wish__name,
 .wish__message {
   position: absolute;
+  pointer-events: auto;
   left: calc(44 * var(--px));
   width: calc(286 * var(--px));
   padding: 0 calc(10 * var(--px));
@@ -191,6 +193,7 @@ async function send() {
 /* 2894:860 — the paper-plane button inside the textarea's right end. */
 .wish__send {
   position: absolute;
+  pointer-events: auto;
   display: grid;
   place-items: center;
   left: calc(294 * var(--px));
@@ -242,7 +245,7 @@ async function send() {
 .wish__list {
   --delay: 300ms;
   position: absolute;
-  z-index: 10;
+  z-index: 910;
   display: flex;
   flex-direction: column;
   gap: calc(7 * var(--px));
@@ -253,9 +256,11 @@ async function send() {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   scrollbar-width: thin;
   scrollbar-color: var(--crimson-deep) rgba(107, 13, 14, 0.1);
   list-style: none;
+  padding-left: 0;
   padding-right: calc(4 * var(--px));
 }
 
@@ -272,6 +277,7 @@ async function send() {
 }
 
 .wish__card {
+  flex-shrink: 0;
   /* Figma's own card box: 6 above the name, 6 between name and message, 19 below. */
   padding: calc(6 * var(--px)) calc(17 * var(--px)) calc(19 * var(--px));
   border-radius: calc(6 * var(--px));
