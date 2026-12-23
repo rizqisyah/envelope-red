@@ -7,9 +7,13 @@ import VideoSection from './components/sections/VideoSection.vue'
 import UnavailableScreen from './components/UnavailableScreen.vue'
 import { usePreloadAssets } from './composables/usePreloadAssets'
 import { useWedding } from './composables/useWedding'
+import { DESIGN_MODE } from './lib/api'
 
-const { guestName, coupleNickname, quoteText, quoteVerse, leftCoverBg, blocked } = useWedding()
+const { wedding, loading, error, refetch, guestName, coupleNickname, quoteText, quoteVerse, leftCoverBg, blocked } = useWedding()
 const { coverLoaded, preloadCover, preloadInviteBody } = usePreloadAssets()
+
+const showLoading = computed(() => !DESIGN_MODE && loading.value && !wedding.value)
+const showNetworkError = computed(() => !DESIGN_MODE && !loading.value && !wedding.value && !!error.value)
 
 const isOpen = ref(false)
 // The column cannot scroll while the cover owns the screen, or a stray wheel event
@@ -58,6 +62,18 @@ function onSplashLeave() {
 
 <template>
   <UnavailableScreen v-if="blocked" v-bind="blocked" />
+  <div v-else-if="showLoading" class="loading-screen" role="status" aria-live="polite">
+    <div class="loading-screen__inner">
+      <div class="loading-screen__spinner" aria-hidden="true"></div>
+      <p class="loading-screen__text">Memuat undangan...</p>
+    </div>
+  </div>
+  <div v-else-if="showNetworkError" class="loading-screen" role="alert">
+    <div class="loading-screen__inner">
+      <p class="loading-screen__text">Koneksi kurang stabil, gagal memuat undangan.</p>
+      <button type="button" class="loading-screen__retry" @click="refetch()">Coba Lagi</button>
+    </div>
+  </div>
   <main v-else class="app-shell">
     <!-- Desktop only: the invitation is a 430px column, this fills the rest. -->
     <div class="desktop-left-column" :style="leftBackgroundStyle">
@@ -101,6 +117,61 @@ function onSplashLeave() {
 </template>
 
 <style>
+.loading-screen {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wine, #530915);
+  color: var(--gold-bright, #eed891);
+  padding: 24px;
+  text-align: center;
+}
+
+.loading-screen__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loading-screen__spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(238, 216, 145, 0.25);
+  border-top-color: var(--gold-bright, #eed891);
+  animation: loading-spin 0.85s linear infinite;
+}
+
+.loading-screen__text {
+  margin: 0;
+  font-family: var(--font-serif, serif);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: var(--gold-bright, #eed891);
+}
+
+.loading-screen__retry {
+  margin-top: 4px;
+  padding: 8px 20px;
+  border: 1px solid var(--gold-bright, #eed891);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-bright, #eed891);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /*
  * The cover pushes past the viewer rather than sliding away — it reads as walking
  * through the gate into the garden, which then rises out of the blur behind it.

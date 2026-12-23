@@ -5,6 +5,7 @@ import BandArt from '../invite/BandArt.vue'
 import { useReveal } from '../../composables/useReveal'
 import { useFitLine } from '../../composables/useFitText'
 import { useWedding } from '../../composables/useWedding'
+import { DESIGN_MODE } from '../../lib/api'
 import { parentLine } from '../../lib/format'
 import { BAND_HEIGHT, LAYERS } from '../../lib/bands/bride'
 import { assets } from '../../lib/bandAssets'
@@ -18,20 +19,23 @@ const person = computed(() => (isGroomFirst.value ? groom.value : bride.value))
 
 const fullName = computed(() => {
   if (person.value?.name?.trim()) return person.value.name.trim()
+  if (!DESIGN_MODE) return ''
   return isGroomFirst.value ? 'Septian Ahmad Satya' : 'Ayilhah Shella Pratni'
 })
 
 const callName = computed(() => {
   if (person.value?.nickname?.trim()) return person.value.nickname.trim()
   if (person.value?.name?.trim()) return person.value.name.trim().split(' ')[0]
+  if (!DESIGN_MODE) return ''
   return isGroomFirst.value ? 'Ahmad' : 'Ayilhah'
 })
 
-const fallbackParents = computed(() =>
-  isGroomFirst.value
+const fallbackParents = computed(() => {
+  if (!DESIGN_MODE) return ''
+  return isGroomFirst.value
     ? 'Putra Pertama dari Bapak Heri\n& Ibu Sofie'
-    : 'Putri Pertama dari Bapak Heri\n& Ibu Sofie',
-)
+    : 'Putri Pertama dari Bapak Heri\n& Ibu Sofie'
+})
 
 const parents = computed(() => parentLine(person.value) || fallbackParents.value)
 

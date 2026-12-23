@@ -346,8 +346,9 @@ export function useWedding() {
       return isGroomFirst.value ? `${gName} & ${bName}` : `${bName} & ${gName}`
     }
     if (wedding.value?.title) return wedding.value.title
-    // Frame 243/244 print "Ahmad & Salma", so an unconfigured render matches the design.
-    return isGroomFirst.value ? 'Ahmad & Salma' : 'Salma & Ahmad'
+    // Frame 243/244 print "Ahmad & Salma", kept only for offline DESIGN_MODE.
+    if (DESIGN_MODE) return isGroomFirst.value ? 'Ahmad & Salma' : 'Salma & Ahmad'
+    return ''
   })
 
   const quoteText = computed(
